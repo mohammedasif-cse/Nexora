@@ -1,0 +1,44 @@
+{
+  "name": "nexora",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Nexora — eligibility-first student opportunity discovery platform (MVP)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "next": "14.2.25",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "@supabase/ssr": "^0.12.0",
+    "@supabase/supabase-js": "^2",
+    "zod": "3.24.1",
+    "react-hook-form": "7.54.2",
+    "@hookform/resolvers": "3.10.0",
+    "clsx": "2.1.1",
+    "tailwind-merge": "2.6.0",
+    "lucide-react": "^1",
+    "sonner": "^2",
+    "date-fns": "^3.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "20.17.19",
+    "@types/react": "18.3.18",
+    "@types/react-dom": "18.3.5",
+    "typescript": "5.7.3",
+    "tailwindcss": "3.4.17",
+    "postcss": "8.4.49",
+    "autoprefixer": "10.4.20",
+    "eslint": "8.57.1",
+    "eslint-config-next": "14.2.25",
+    "vite": "5.4.14",
+    "vitest": "1.6.0",
+    "jsdom": "24.1.3",
+    "tsx": "4.19.2",
+    "dotenv": "16.4.7"
+  }
+}

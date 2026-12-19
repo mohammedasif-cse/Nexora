@@ -1,0 +1,4 @@
+# add these lines to the .gitignore that create-next-app generates
+.env
+.env.local
+.env*.local
