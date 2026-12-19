@@ -74,10 +74,10 @@ export default function OpportunityDetailPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
+    <div className="animate-page-enter mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
       <Link
         href="/explore"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-indigo-600"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#F5F7FF]/65 hover:text-[#18D5E8] transition-colors"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Explore
@@ -85,8 +85,8 @@ export default function OpportunityDetailPage() {
 
       {/* Urgent <= 3 days banner */}
       {deadline.isUrgent && !deadline.isExpired && (
-        <div className="flex items-center gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-rose-800">
-          <AlertTriangle className="h-5 w-5 shrink-0 text-rose-600" />
+        <div className="flex items-center gap-3 rounded-2xl border border-rose-400/40 bg-rose-500/15 px-4 py-3 text-rose-200 backdrop-blur-md">
+          <AlertTriangle className="h-5 w-5 shrink-0 text-rose-300" />
           <div className="text-sm">
             <span className="font-semibold">Closing soon!</span> Applications
             close in <strong>{deadline.label}</strong> (
@@ -101,33 +101,33 @@ export default function OpportunityDetailPage() {
       )}
 
       {/* Main header card */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+      <div className="stagger-1 glass-card rounded-2xl p-6 sm:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-lg font-bold text-white shadow-sm">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7022FC] to-[#2196FF] text-lg font-bold text-[#F5F7FF] shadow-[0_0_24px_rgba(112,34,252,0.45)]">
               {opportunity.logo || opportunity.organization.slice(0, 2).toUpperCase()}
             </div>
             <div>
-              <p className="text-sm font-medium text-slate-500">
+              <p className="text-sm font-medium text-[#F5F7FF]/60">
                 {opportunity.organization}
               </p>
-              <h1 className="mt-0.5 text-2xl sm:text-3xl font-bold text-slate-900">
+              <h1 className="mt-0.5 font-display text-3xl sm:text-4xl text-[#F5F7FF]">
                 {opportunity.title}
               </h1>
               <div className="mt-3 flex flex-wrap items-center gap-2">
-                <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+                <span className="rounded-full border border-[#7022FC]/45 bg-[#7022FC]/20 px-3 py-1 text-xs font-semibold text-[#d4b8ff]">
                   {opportunity.type}
                 </span>
-                <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 capitalize">
+                <span className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-xs font-medium text-[#F5F7FF]/80 capitalize">
                   {opportunity.mode}
                 </span>
                 <span
                   className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold ${
                     deadline.isExpired
-                      ? 'border-slate-200 bg-slate-100 text-slate-500'
+                      ? 'border-white/10 bg-white/5 text-[#F5F7FF]/45'
                       : deadline.isUrgent
-                      ? 'border-rose-200 bg-rose-50 text-rose-700'
-                      : 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                      ? 'border-rose-400/40 bg-rose-500/15 text-rose-200'
+                      : 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200'
                   }`}
                 >
                   <Clock className="h-3.5 w-3.5" />
@@ -142,10 +142,10 @@ export default function OpportunityDetailPage() {
             <button
               type="button"
               onClick={() => toggleBookmark(opportunity.id)}
-              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors ${
+              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition-all ${
                 isBookmarked
-                  ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
-                  : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                  ? 'border-[#18D5E8]/55 bg-[#18D5E8]/15 text-[#18D5E8]'
+                  : 'btn-glass'
               }`}
             >
               <Bookmark
@@ -159,7 +159,7 @@ export default function OpportunityDetailPage() {
               type="button"
               onClick={handleMarkAsApplied}
               disabled={deadline.isExpired || !hasValidApplyUrl}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:from-indigo-700 hover:to-violet-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              className="btn-gradient inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {!hasValidApplyUrl
                 ? 'Registration link unavailable'
@@ -172,10 +172,10 @@ export default function OpportunityDetailPage() {
         </div>
 
         {/* Application Tracker quick bar */}
-        <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50 px-4 py-3">
-          <div className="text-sm text-slate-700">
+        <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3">
+          <div className="text-sm text-[#F5F7FF]/80">
             {application ? (
-              <span className="inline-flex items-center gap-1.5 font-medium text-indigo-700">
+              <span className="inline-flex items-center gap-1.5 font-medium text-[#18D5E8]">
                 <CheckCircle2 className="h-4 w-4" />
                 Tracked on your Dashboard as <strong>{application.status}</strong>
               </span>
@@ -184,14 +184,14 @@ export default function OpportunityDetailPage() {
             )}
           </div>
           <div className="flex items-center gap-2">
-            <label className="text-xs font-medium text-slate-500">Status:</label>
+            <label className="text-xs font-medium text-[#F5F7FF]/55">Status:</label>
             <select
               value={application?.status ?? ''}
               onChange={(e) => {
                 const val = e.target.value as ApplicationStatus
                 if (val) upsertApplicationStatus(opportunity.id, val)
               }}
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-indigo-500 focus:outline-none"
+              className="nexora-input rounded-full px-3 py-1.5 text-xs font-medium"
             >
               <option value="" disabled>
                 Add to tracker...
@@ -207,32 +207,32 @@ export default function OpportunityDetailPage() {
 
         {/* Quick facts grid */}
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
-            <p className="text-xs text-slate-500 flex items-center gap-1.5">
-              <Trophy className="h-3.5 w-3.5 text-amber-500" />
+          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+            <p className="text-xs text-[#F5F7FF]/55 flex items-center gap-1.5">
+              <Trophy className="h-3.5 w-3.5 text-[#18D5E8]" />
               Stipend / Prize
             </p>
-            <p className="mt-1 text-sm font-semibold text-slate-900">
+            <p className="mt-1 text-sm font-semibold text-[#F5F7FF]">
               {opportunity.stipend_or_prize || 'Unpaid / Recognition'}
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
-            <p className="text-xs text-slate-500 flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-indigo-500" />
+          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+            <p className="text-xs text-[#F5F7FF]/55 flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-[#2196FF]" />
               Location
             </p>
-            <p className="mt-1 text-sm font-semibold text-slate-900">
+            <p className="mt-1 text-sm font-semibold text-[#F5F7FF]">
               {opportunity.location || 'Remote'}
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
-            <p className="text-xs text-slate-500 flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5 text-violet-500" />
+          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+            <p className="text-xs text-[#F5F7FF]/55 flex items-center gap-1.5">
+              <Calendar className="h-3.5 w-3.5 text-[#d4b8ff]" />
               Start Date
             </p>
-            <p className="mt-1 text-sm font-semibold text-slate-900">
+            <p className="mt-1 text-sm font-semibold text-[#F5F7FF]">
               {opportunity.start_date
                 ? new Date(opportunity.start_date).toLocaleDateString('en-IN', {
                     day: 'numeric',
@@ -243,12 +243,12 @@ export default function OpportunityDetailPage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
-            <p className="text-xs text-slate-500 flex items-center gap-1.5">
-              <Users className="h-3.5 w-3.5 text-emerald-600" />
+          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+            <p className="text-xs text-[#F5F7FF]/55 flex items-center gap-1.5">
+              <Users className="h-3.5 w-3.5 text-emerald-300" />
               Team Size
             </p>
-            <p className="mt-1 text-sm font-semibold text-slate-900">
+            <p className="mt-1 text-sm font-semibold text-[#F5F7FF]">
               {opportunity.team_size_min === opportunity.team_size_max
                 ? `${opportunity.team_size_min} ${
                     opportunity.team_size_min === 1 ? 'Individual' : 'Members'
@@ -260,19 +260,19 @@ export default function OpportunityDetailPage() {
       </div>
 
       {/* Details + Eligibility */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <div className="stagger-2 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2 space-y-6">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-3">
-            <h2 className="text-lg font-bold text-slate-900">
-              About this Opportunity
+          <div className="glass-card rounded-2xl p-6 space-y-3">
+            <h2 className="font-display text-2xl text-[#F5F7FF]">
+              About this <span className="italic text-[#18D5E8]">Opportunity</span>
             </h2>
-            <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+            <p className="text-sm text-[#F5F7FF]/75 leading-relaxed whitespace-pre-line">
               {opportunity.description}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-3">
-            <h2 className="text-lg font-bold text-slate-900">Required Skills</h2>
+          <div className="glass-card rounded-2xl p-6 space-y-3">
+            <h2 className="font-display text-2xl text-[#F5F7FF]">Required Skills</h2>
             <div className="flex flex-wrap gap-2">
               {opportunity.required_skills.map((skill) => {
                 const matched = match.matchedSkills.includes(skill)
@@ -281,8 +281,8 @@ export default function OpportunityDetailPage() {
                     key={skill}
                     className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium ${
                       matched
-                        ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                        : 'border-slate-200 bg-slate-50 text-slate-700'
+                        ? 'border-[#18D5E8]/50 bg-[#18D5E8]/15 text-[#18D5E8]'
+                        : 'border-white/15 bg-white/[0.05] text-[#F5F7FF]/80'
                     }`}
                   >
                     {matched && <CheckCircle2 className="h-3 w-3" />}
@@ -296,18 +296,18 @@ export default function OpportunityDetailPage() {
 
         {/* Eligibility sidebar */}
         <div className="space-y-6">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+          <div className="glass-card rounded-2xl p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <GraduationCap className="h-5 w-5 text-indigo-600" />
+              <h2 className="text-base font-bold text-[#F5F7FF] flex items-center gap-2">
+                <GraduationCap className="h-5 w-5 text-[#18D5E8]" />
                 Eligibility Criteria
               </h2>
               {profile?.onboarding_completed && (
                 <span
-                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
                     match.eligible
-                      ? 'bg-emerald-50 text-emerald-700'
-                      : 'bg-rose-50 text-rose-700'
+                      ? 'border-[#18D5E8]/50 bg-[#18D5E8]/15 text-[#18D5E8]'
+                      : 'border-rose-400/40 bg-rose-500/15 text-rose-200'
                   }`}
                 >
                   {match.eligible ? (
@@ -324,7 +324,7 @@ export default function OpportunityDetailPage() {
             </div>
 
             {profile?.onboarding_completed && match.reasons.length > 0 && (
-              <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700 space-y-1">
+              <div className="rounded-xl border border-rose-400/40 bg-rose-500/15 p-3 text-xs text-rose-200 space-y-1">
                 {match.reasons.map((r) => (
                   <p key={r}>• {r}</p>
                 ))}
@@ -333,36 +333,36 @@ export default function OpportunityDetailPage() {
 
             <dl className="space-y-3 text-sm">
               <div>
-                <dt className="text-xs font-medium text-slate-500">
+                <dt className="text-xs font-medium text-[#F5F7FF]/55">
                   Eligible Degrees
                 </dt>
-                <dd className="mt-0.5 font-medium text-slate-800">
+                <dd className="mt-0.5 font-medium text-[#F5F7FF]/90">
                   {opportunity.eligible_degrees.join(', ') || 'All Degrees'}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-slate-500">
+                <dt className="text-xs font-medium text-[#F5F7FF]/55">
                   Eligible Branches
                 </dt>
-                <dd className="mt-0.5 font-medium text-slate-800">
+                <dd className="mt-0.5 font-medium text-[#F5F7FF]/90">
                   {opportunity.eligible_branches.join(', ') || 'All Branches'}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-slate-500">
+                <dt className="text-xs font-medium text-[#F5F7FF]/55">
                   Eligible Years
                 </dt>
-                <dd className="mt-0.5 font-medium text-slate-800">
+                <dd className="mt-0.5 font-medium text-[#F5F7FF]/90">
                   {opportunity.eligible_years.length > 0
                     ? opportunity.eligible_years.map((y) => `Year ${y}`).join(', ')
                     : 'All Years'}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-slate-500">
+                <dt className="text-xs font-medium text-[#F5F7FF]/55">
                   Minimum CGPA
                 </dt>
-                <dd className="mt-0.5 font-medium text-slate-800">
+                <dd className="mt-0.5 font-medium text-[#F5F7FF]/90">
                   {opportunity.min_cgpa > 0
                     ? `${opportunity.min_cgpa} / 10`
                     : 'No minimum CGPA'}

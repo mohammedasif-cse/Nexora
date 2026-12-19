@@ -9,15 +9,11 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        indigo: {
-          900: '#26235a',
-          950: '#18153d',
-        },
-        amber: {
-          400: '#fbbf24',
-          500: '#f59e0b',
-          600: '#d97706',
-        },
+        space: '#010712',
+        lavender: '#7022FC',
+        electric: '#2196FF',
+        cyber: '#18D5E8',
+        softwhite: '#F5F7FF',
       },
       borderRadius: {
         lg: '0.75rem',
@@ -26,6 +22,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-instrument-serif)', 'Georgia', 'serif'],
       },
     },
   },

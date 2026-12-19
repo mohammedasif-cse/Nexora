@@ -117,19 +117,19 @@ export function StudentProfileForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
       {error && (
-        <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <div className="rounded-xl border border-rose-400/40 bg-rose-500/15 px-4 py-3 text-sm text-rose-200">
           {error}
         </div>
       )}
 
       {/* Academic & Personal Info */}
       <section className="space-y-4">
-        <h2 className="text-base font-semibold text-slate-900">
-          Academic Details
+        <h2 className="font-display text-2xl text-[#F5F7FF]">
+          Academic <span className="italic text-[#18D5E8]">Details</span>
         </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
               Full Name *
             </label>
             <input
@@ -138,12 +138,12 @@ export function StudentProfileForm({
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="e.g. Aarav Sharma"
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+              className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
               College / University *
             </label>
             <input
@@ -152,18 +152,18 @@ export function StudentProfileForm({
               value={college}
               onChange={(e) => setCollege(e.target.value)}
               placeholder="e.g. NIT Trichy"
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+              className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
               Degree *
             </label>
             <select
               value={degree}
               onChange={(e) => setDegree(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+              className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm"
             >
               {DEGREE_OPTIONS.map((d) => (
                 <option key={d} value={d}>
@@ -174,13 +174,13 @@ export function StudentProfileForm({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
               Branch / Major *
             </label>
             <select
               value={branch}
               onChange={(e) => setBranch(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+              className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm"
             >
               {BRANCH_OPTIONS.filter((b) => b !== 'All Branches').map((b) => (
                 <option key={b} value={b}>
@@ -191,13 +191,13 @@ export function StudentProfileForm({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
               Current Year of Study
             </label>
             <select
               value={currentYear}
               onChange={(e) => setCurrentYear(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+              className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm"
             >
               {[1, 2, 3, 4, 5].map((y) => (
                 <option key={y} value={y}>
@@ -209,7 +209,7 @@ export function StudentProfileForm({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
                 Graduation Year
               </label>
               <input
@@ -218,12 +218,12 @@ export function StudentProfileForm({
                 max={2032}
                 value={graduationYear}
                 onChange={(e) => setGraduationYear(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
                 CGPA (0–10)
               </label>
               <input
@@ -234,7 +234,7 @@ export function StudentProfileForm({
                 value={cgpa}
                 onChange={(e) => setCgpa(e.target.value)}
                 placeholder="8.4"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm"
               />
             </div>
           </div>
@@ -244,8 +244,8 @@ export function StudentProfileForm({
       {/* Skills multi-select */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-semibold text-slate-900">Skills</h2>
-          <span className="text-xs text-slate-500">{skills.length} selected</span>
+          <h2 className="font-display text-2xl text-[#F5F7FF]">Skills</h2>
+          <span className="text-xs text-[#18D5E8] font-medium">{skills.length} selected</span>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -256,10 +256,10 @@ export function StudentProfileForm({
                 key={skill}
                 type="button"
                 onClick={() => toggleItem(skills, setSkills, skill)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all ${
                   active
-                    ? 'border-indigo-600 bg-indigo-600 text-white'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300'
+                    ? 'border-[#2196FF]/60 bg-gradient-to-r from-[#7022FC] to-[#2196FF] text-[#F5F7FF] shadow-[0_0_14px_rgba(112,34,252,0.45)]'
+                    : 'border-white/15 bg-white/[0.04] text-[#F5F7FF]/75 hover:border-[#18D5E8]/45 hover:text-[#F5F7FF]'
                 }`}
               >
                 {active && <Check className="h-3 w-3" />}
@@ -274,7 +274,7 @@ export function StudentProfileForm({
                 key={skill}
                 type="button"
                 onClick={() => toggleItem(skills, setSkills, skill)}
-                className="inline-flex items-center gap-1 rounded-full border border-indigo-600 bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white"
+                className="inline-flex items-center gap-1 rounded-full border border-[#2196FF]/60 bg-gradient-to-r from-[#7022FC] to-[#2196FF] px-3.5 py-1.5 text-xs font-medium text-[#F5F7FF]"
               >
                 {skill}
                 <X className="h-3 w-3" />
@@ -294,12 +294,12 @@ export function StudentProfileForm({
               }
             }}
             placeholder="Add another skill (e.g. GraphQL)"
-            className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+            className="nexora-input flex-1 rounded-xl px-3.5 py-2 text-sm"
           />
           <button
             type="button"
             onClick={() => addCustomTag(customSkill, setCustomSkill, skills, setSkills)}
-            className="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            className="btn-glass inline-flex items-center gap-1 px-4 py-2 text-sm font-medium"
           >
             <Plus className="h-4 w-4" />
             Add
@@ -309,7 +309,7 @@ export function StudentProfileForm({
 
       {/* Interests */}
       <section className="space-y-3">
-        <h2 className="text-base font-semibold text-slate-900">Interests</h2>
+        <h2 className="font-display text-2xl text-[#F5F7FF]">Interests</h2>
         <div className="flex flex-wrap gap-2">
           {INTEREST_OPTIONS.map((interest) => {
             const active = interests.includes(interest)
@@ -318,10 +318,10 @@ export function StudentProfileForm({
                 key={interest}
                 type="button"
                 onClick={() => toggleItem(interests, setInterests, interest)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all ${
                   active
-                    ? 'border-violet-600 bg-violet-600 text-white'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-violet-300'
+                    ? 'border-[#18D5E8]/60 bg-[#18D5E8]/20 text-[#18D5E8] shadow-[0_0_12px_rgba(24,213,232,0.3)]'
+                    : 'border-white/15 bg-white/[0.04] text-[#F5F7FF]/75 hover:border-[#18D5E8]/45 hover:text-[#F5F7FF]'
                 }`}
               >
                 {active && <Check className="h-3 w-3" />}
@@ -334,11 +334,11 @@ export function StudentProfileForm({
 
       {/* Preferences */}
       <section className="space-y-4">
-        <h2 className="text-base font-semibold text-slate-900">Preferences</h2>
+        <h2 className="font-display text-2xl text-[#F5F7FF]">Preferences</h2>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">
+            <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-2">
               Preferred Mode
             </label>
             <div className="flex flex-wrap gap-2">
@@ -347,10 +347,10 @@ export function StudentProfileForm({
                   key={m.value}
                   type="button"
                   onClick={() => setPreferredMode(m.value)}
-                  className={`rounded-xl border px-4 py-2 text-sm font-medium transition-colors ${
+                  className={`rounded-full border px-4 py-2 text-sm font-medium transition-all ${
                     preferredMode === m.value
-                      ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
-                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                      ? 'border-[#2196FF]/60 bg-gradient-to-r from-[#7022FC] to-[#2196FF] text-[#F5F7FF]'
+                      : 'border-white/15 bg-white/[0.04] text-[#F5F7FF]/75 hover:bg-white/[0.08]'
                   }`}
                 >
                   {m.label}
@@ -360,7 +360,7 @@ export function StudentProfileForm({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">
+            <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-2">
               Opportunity Types of Interest
             </label>
             <div className="flex flex-wrap gap-2">
@@ -373,10 +373,10 @@ export function StudentProfileForm({
                     onClick={() =>
                       toggleItem(opportunityTypes, setOpportunityTypes, t)
                     }
-                    className={`rounded-xl border px-3.5 py-2 text-sm font-medium transition-colors ${
+                    className={`rounded-full border px-4 py-2 text-sm font-medium transition-all ${
                       active
-                        ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
-                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                        ? 'border-[#2196FF]/60 bg-gradient-to-r from-[#7022FC] to-[#2196FF] text-[#F5F7FF]'
+                        : 'border-white/15 bg-white/[0.04] text-[#F5F7FF]/75 hover:bg-white/[0.08]'
                     }`}
                   >
                     {t}
@@ -389,7 +389,7 @@ export function StudentProfileForm({
 
         {/* Preferred Locations */}
         <div className="space-y-2.5">
-          <label className="block text-sm font-medium text-slate-700">
+          <label className="block text-sm font-medium text-[#F5F7FF]/80">
             Preferred Locations
           </label>
           <div className="flex flex-wrap gap-2">
@@ -402,10 +402,10 @@ export function StudentProfileForm({
                   onClick={() =>
                     toggleItem(preferredLocations, setPreferredLocations, loc)
                   }
-                  className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+                  className={`inline-flex items-center gap-1 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all ${
                     active
-                      ? 'border-indigo-600 bg-indigo-600 text-white'
-                      : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300'
+                      ? 'border-[#2196FF]/60 bg-gradient-to-r from-[#7022FC] to-[#2196FF] text-[#F5F7FF]'
+                      : 'border-white/15 bg-white/[0.04] text-[#F5F7FF]/75 hover:border-[#18D5E8]/45'
                   }`}
                 >
                   {active && <Check className="h-3 w-3" />}
@@ -431,7 +431,7 @@ export function StudentProfileForm({
                 }
               }}
               placeholder="Add custom city (e.g. Kolkata)"
-              className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+              className="nexora-input flex-1 rounded-xl px-3.5 py-2 text-sm"
             />
             <button
               type="button"
@@ -443,7 +443,7 @@ export function StudentProfileForm({
                   setPreferredLocations
                 )
               }
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="btn-glass inline-flex items-center gap-1 px-4 py-2 text-sm font-medium"
             >
               <Plus className="h-4 w-4" />
               Add
@@ -456,7 +456,7 @@ export function StudentProfileForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full sm:w-auto rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:from-indigo-700 hover:to-violet-700 disabled:opacity-60 transition-all"
+          className="btn-gradient w-full sm:w-auto px-7 py-3 text-sm font-semibold disabled:opacity-60"
         >
           {isSubmitting ? 'Saving...' : submitLabel}
         </button>

@@ -584,15 +584,15 @@ export default function AdminPage() {
   ).length
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
+    <div className="animate-page-enter mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 mb-1.5">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#18D5E8]/40 bg-[#18D5E8]/10 px-3.5 py-1 text-xs font-semibold text-[#18D5E8] mb-1.5">
             <ShieldCheck className="h-3.5 w-3.5" />
             Admin Panel
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
-            Manage Opportunities
+          <h1 className="font-display text-3xl sm:text-4xl text-[#F5F7FF]">
+            Manage <span className="italic text-[#18D5E8]">Opportunities</span>
           </h1>
         </div>
 
@@ -608,10 +608,10 @@ export default function AdminPage() {
               key={t.id}
               type="button"
               onClick={() => setActiveTab(t.id)}
-              className={`rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`rounded-full px-4 py-2 text-sm font-semibold transition-all ${
                 activeTab === t.id
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                  ? 'btn-gradient'
+                  : 'btn-glass text-[#F5F7FF]/75'
               }`}
             >
               {t.label}
@@ -625,28 +625,28 @@ export default function AdminPage() {
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row gap-3 justify-between">
             <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+              <Search className="absolute left-3.5 top-3 h-4 w-4 text-[#F5F7FF]/45" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search title, org, URL, source..."
-                className="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+                className="nexora-input w-full rounded-full pl-10 pr-4 py-2.5 text-sm"
               />
             </div>
             <button
               type="button"
               onClick={openAddModal}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="btn-gradient inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold"
             >
               <Plus className="h-4 w-4" />
               Add New
             </button>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="glass-card overflow-x-auto rounded-2xl">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
+              <thead className="border-b border-white/10 bg-white/[0.03] text-xs font-semibold uppercase text-[#F5F7FF]/55">
                 <tr>
                   <th className="px-4 py-3">Opportunity</th>
                   <th className="px-4 py-3">Type / Mode</th>
@@ -656,12 +656,12 @@ export default function AdminPage() {
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-white/10">
                 {filteredOpps.map((opp) => (
-                  <tr key={opp.id} className="hover:bg-slate-50/70">
+                  <tr key={opp.id} className="hover:bg-white/[0.03]">
                     <td className="px-4 py-3">
-                      <p className="font-semibold text-slate-900">{opp.title}</p>
-                      <p className="text-xs text-slate-500">
+                      <p className="font-semibold text-[#F5F7FF]">{opp.title}</p>
+                      <p className="text-xs text-[#F5F7FF]/60">
                         {opp.organization}
                         {opp.source_name ? ` • ${opp.source_name}` : ''}
                       </p>
@@ -669,38 +669,38 @@ export default function AdminPage() {
                         href={opp.apply_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs text-indigo-600 hover:underline mt-0.5"
+                        className="inline-flex items-center gap-1 text-xs text-[#18D5E8] hover:underline mt-0.5"
                       >
                         {opp.apply_url}
                         <ExternalLink className="h-3 w-3" />
                       </a>
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-600">
-                      <span className="font-medium text-slate-800">{opp.type}</span>
+                    <td className="px-4 py-3 text-xs text-[#F5F7FF]/70">
+                      <span className="font-medium text-[#F5F7FF]">{opp.type}</span>
                       <div className="capitalize">{opp.mode}</div>
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-600">
+                    <td className="px-4 py-3 text-xs text-[#F5F7FF]/70">
                       {new Date(opp.deadline).toLocaleDateString('en-IN', {
                         day: 'numeric',
                         month: 'short',
                         year: 'numeric',
                       })}
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-600">
+                    <td className="px-4 py-3 text-xs text-[#F5F7FF]/70">
                       {opp.last_verified ? (
-                        <span className="text-emerald-700 font-medium">
+                        <span className="text-emerald-300 font-medium">
                           {opp.last_verified}
                         </span>
                       ) : (
-                        <span className="text-slate-400">Never</span>
+                        <span className="text-[#F5F7FF]/40">Never</span>
                       )}
                     </td>
                     <td className="px-4 py-3">
                       <span
-                        className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                        className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
                           opp.status === 'active'
-                            ? 'bg-emerald-50 text-emerald-700'
-                            : 'bg-slate-100 text-slate-600'
+                            ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200'
+                            : 'border-white/15 bg-white/5 text-[#F5F7FF]/60'
                         }`}
                       >
                         {opp.status}
@@ -712,14 +712,14 @@ export default function AdminPage() {
                           type="button"
                           onClick={() => handleMarkVerifiedToday(opp)}
                           title="Mark verified today"
-                          className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700"
+                          className="rounded-full border border-white/15 px-2.5 py-1 text-xs font-medium text-[#F5F7FF]/80 hover:border-emerald-400/45 hover:bg-emerald-500/15 hover:text-emerald-200"
                         >
                           Verify
                         </button>
                         <button
                           type="button"
                           onClick={() => handleToggleStatus(opp)}
-                          className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                          className="rounded-full border border-white/15 px-2.5 py-1 text-xs font-medium text-[#F5F7FF]/80 hover:bg-white/10"
                         >
                           {opp.status === 'active' ? 'Close' : 'Reopen'}
                         </button>
@@ -727,7 +727,7 @@ export default function AdminPage() {
                           type="button"
                           onClick={() => openEditModal(opp)}
                           title="Edit"
-                          className="rounded-lg p-1.5 text-slate-500 hover:bg-indigo-50 hover:text-indigo-600"
+                          className="rounded-full p-1.5 text-[#F5F7FF]/65 hover:bg-[#2196FF]/20 hover:text-[#18D5E8]"
                         >
                           <Pencil className="h-4 w-4" />
                         </button>
@@ -735,7 +735,7 @@ export default function AdminPage() {
                           type="button"
                           onClick={() => handleDelete(opp)}
                           title="Delete"
-                          className="rounded-lg p-1.5 text-slate-500 hover:bg-rose-50 hover:text-rose-600"
+                          className="rounded-full p-1.5 text-[#F5F7FF]/65 hover:bg-rose-500/20 hover:text-rose-200"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -747,7 +747,7 @@ export default function AdminPage() {
                   <tr>
                     <td
                       colSpan={6}
-                      className="px-4 py-10 text-center text-sm text-slate-500"
+                      className="px-4 py-10 text-center text-sm text-[#F5F7FF]/55"
                     >
                       No opportunities found.
                     </td>
@@ -762,13 +762,13 @@ export default function AdminPage() {
       {/* BULK IMPORT TAB */}
       {activeTab === 'import' && (
         <div className="space-y-5">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+          <div className="glass-card rounded-2xl p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="font-display text-2xl text-[#F5F7FF]">
                   Bulk CSV Import
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-[#F5F7FF]/60 mt-0.5">
                   Use <code>|</code> to separate list values (skills, degrees,
                   branches, years). Upserts on <code>apply_url</code>.
                 </p>
@@ -777,7 +777,7 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={handleDownloadTemplate}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className="btn-glass inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold"
                 >
                   <Download className="h-4 w-4" />
                   Download CSV template
@@ -785,7 +785,7 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={handleExportCurrent}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className="btn-glass inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold"
                 >
                   <Download className="h-4 w-4" />
                   Export current listings
@@ -793,9 +793,9 @@ export default function AdminPage() {
               </div>
             </div>
 
-            <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/70 p-6 hover:border-indigo-400">
-              <Upload className="h-6 w-6 text-indigo-600" />
-              <span className="mt-2 text-sm font-medium text-slate-700">
+            <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-white/20 bg-white/[0.03] p-6 hover:border-[#18D5E8]/60 transition-colors">
+              <Upload className="h-6 w-6 text-[#18D5E8]" />
+              <span className="mt-2 text-sm font-medium text-[#F5F7FF]/80">
                 Choose a CSV file to preview
               </span>
               <input
@@ -807,7 +807,7 @@ export default function AdminPage() {
             </label>
 
             {importSummary && (
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+              <div className="rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-4 py-3 text-sm text-emerald-200">
                 Import complete: <strong>{importSummary.added}</strong> added,{' '}
                 <strong>{importSummary.updated}</strong> updated,{' '}
                 <strong>{importSummary.skipped}</strong> skipped.
@@ -817,7 +817,7 @@ export default function AdminPage() {
             {csvRows.length > 0 && (
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <p className="text-sm font-semibold text-slate-800">
+                  <p className="text-sm font-semibold text-[#F5F7FF]">
                     Preview ({csvRows.filter((r) => r.errors.length === 0).length}/
                     {csvRows.length} valid)
                   </p>
@@ -825,15 +825,15 @@ export default function AdminPage() {
                     type="button"
                     disabled={importing}
                     onClick={handleConfirmImport}
-                    className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+                    className="btn-gradient px-5 py-2 text-sm font-semibold disabled:opacity-60"
                   >
                     {importing ? 'Importing...' : 'Import Valid Rows'}
                   </button>
                 </div>
 
-                <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <div className="overflow-x-auto rounded-xl border border-white/10">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-50 border-b border-slate-200 text-slate-500">
+                    <thead className="bg-white/[0.04] border-b border-white/10 text-[#F5F7FF]/60">
                       <tr>
                         <th className="px-3 py-2">Row</th>
                         <th className="px-3 py-2">Title</th>
@@ -841,7 +841,7 @@ export default function AdminPage() {
                         <th className="px-3 py-2">Validation</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-white/10">
                       {csvRows.map((row) => (
                         <tr key={row.rowNum}>
                           <td className="px-3 py-2 font-mono">{row.rowNum}</td>
@@ -853,11 +853,11 @@ export default function AdminPage() {
                           </td>
                           <td className="px-3 py-2">
                             {row.errors.length === 0 ? (
-                              <span className="text-emerald-700 font-semibold">
+                              <span className="text-emerald-300 font-semibold">
                                 Valid
                               </span>
                             ) : (
-                              <span className="text-rose-600">
+                              <span className="text-rose-300">
                                 {row.errors.join('; ')}
                               </span>
                             )}
@@ -876,12 +876,12 @@ export default function AdminPage() {
       {/* CHECK LINKS TAB */}
       {activeTab === 'links' && (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="glass-card flex flex-wrap items-center justify-between gap-3 rounded-2xl p-5">
             <div>
-              <h2 className="text-lg font-bold text-slate-900">
+              <h2 className="font-display text-2xl text-[#F5F7FF]">
                 Active Link Health Check
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#F5F7FF]/60">
                 2xx/3xx = ok • 404/410/network = broken • 403/429 = unsure
               </p>
             </div>
@@ -890,7 +890,7 @@ export default function AdminPage() {
                 type="button"
                 onClick={handleRunLinkCheck}
                 disabled={checkingLinks}
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+                className="btn-gradient inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold disabled:opacity-60"
               >
                 <RefreshCw
                   className={`h-4 w-4 ${checkingLinks ? 'animate-spin' : ''}`}
@@ -901,16 +901,16 @@ export default function AdminPage() {
                 type="button"
                 onClick={handleCloseAllBroken}
                 disabled={brokenCount === 0}
-                className="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-100 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-full border border-rose-400/40 bg-rose-500/15 px-4 py-2 text-sm font-semibold text-rose-200 hover:bg-rose-500/25 disabled:opacity-50"
               >
                 Close all broken ({brokenCount})
               </button>
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="glass-card overflow-x-auto rounded-2xl">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
+              <thead className="border-b border-white/10 bg-white/[0.03] text-xs font-semibold uppercase text-[#F5F7FF]/55">
                 <tr>
                   <th className="px-4 py-3">Opportunity</th>
                   <th className="px-4 py-3">Apply URL</th>
@@ -918,17 +918,17 @@ export default function AdminPage() {
                   <th className="px-4 py-3">Last Checked</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-white/10">
                 {opportunities
                   .filter((o) => o.status === 'active')
                   .map((opp) => {
                     const st = opp.link_status ?? 'unchecked'
                     return (
                       <tr key={opp.id}>
-                        <td className="px-4 py-3 font-medium text-slate-900">
+                        <td className="px-4 py-3 font-medium text-[#F5F7FF]">
                           {opp.title}
                         </td>
-                        <td className="px-4 py-3 text-xs text-indigo-600 max-w-xs truncate">
+                        <td className="px-4 py-3 text-xs text-[#18D5E8] max-w-xs truncate">
                           <a
                             href={opp.apply_url}
                             target="_blank"
@@ -941,27 +941,27 @@ export default function AdminPage() {
                         </td>
                         <td className="px-4 py-3">
                           {st === 'ok' && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+                            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-200">
                               <CheckCircle2 className="h-3.5 w-3.5" /> ok
                             </span>
                           )}
                           {st === 'broken' && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700">
+                            <span className="inline-flex items-center gap-1 rounded-full border border-rose-400/40 bg-rose-500/15 px-2.5 py-0.5 text-xs font-semibold text-rose-200">
                               <XCircle className="h-3.5 w-3.5" /> broken
                             </span>
                           )}
                           {st === 'unsure' && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700">
+                            <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold text-amber-200">
                               <AlertTriangle className="h-3.5 w-3.5" /> unsure
                             </span>
                           )}
                           {st === 'unchecked' && (
-                            <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-500">
+                            <span className="inline-flex rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-xs font-medium text-[#F5F7FF]/60">
                               unchecked
                             </span>
                           )}
                         </td>
-                        <td className="px-4 py-3 text-xs text-slate-500">
+                        <td className="px-4 py-3 text-xs text-[#F5F7FF]/55">
                           {opp.link_checked_at
                             ? new Date(opp.link_checked_at).toLocaleString('en-IN')
                             : '—'}
@@ -977,16 +977,16 @@ export default function AdminPage() {
 
       {/* ADD / EDIT MODAL */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h2 className="text-lg font-bold text-slate-900">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+          <div className="glass-card max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl p-6">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <h2 className="font-display text-2xl text-[#F5F7FF]">
                 {editingId ? 'Edit Opportunity' : 'Add New Opportunity'}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+                className="rounded-full p-1 text-[#F5F7FF]/60 hover:bg-white/10"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -994,25 +994,25 @@ export default function AdminPage() {
 
             <form onSubmit={handleSaveModal} className="mt-4 space-y-4 text-sm">
               {formError && (
-                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs text-rose-700">
+                <div className="rounded-xl border border-rose-400/40 bg-rose-500/15 px-3.5 py-2 text-xs text-rose-200">
                   {formError}
                 </div>
               )}
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-[#F5F7FF]/80 mb-1">
                     Title *
                   </label>
                   <input
                     required
                     value={form.title}
                     onChange={(e) => setForm({ ...form, title: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2"
+                    className="nexora-input w-full rounded-xl px-3 py-2"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-[#F5F7FF]/80 mb-1">
                     Organization *
                   </label>
                   <input
@@ -1021,11 +1021,11 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setForm({ ...form, organization: e.target.value })
                     }
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2"
+                    className="nexora-input w-full rounded-xl px-3 py-2"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-[#F5F7FF]/80 mb-1">
                     Source Name
                   </label>
                   <input
@@ -1034,11 +1034,11 @@ export default function AdminPage() {
                       setForm({ ...form, source_name: e.target.value })
                     }
                     placeholder="e.g. FOSS United"
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2"
+                    className="nexora-input w-full rounded-xl px-3 py-2"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-[#F5F7FF]/80 mb-1">
                     Type *
                   </label>
                   <select
@@ -1046,7 +1046,7 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setForm({ ...form, type: e.target.value as OpportunityType })
                     }
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2"
+                    className="nexora-input w-full rounded-xl px-3 py-2"
                   >
                     {OPPORTUNITY_TYPES.map((t) => (
                       <option key={t} value={t}>
@@ -1056,7 +1056,7 @@ export default function AdminPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-[#F5F7FF]/80 mb-1">
                     Mode *
                   </label>
                   <select
@@ -1064,7 +1064,7 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setForm({ ...form, mode: e.target.value as OpportunityMode })
                     }
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2"
+                    className="nexora-input w-full rounded-xl px-3 py-2"
                   >
                     {OPPORTUNITY_MODES.map((m) => (
                       <option key={m.value} value={m.value}>
@@ -1074,17 +1074,17 @@ export default function AdminPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-[#F5F7FF]/80 mb-1">
                     Location
                   </label>
                   <input
                     value={form.location}
                     onChange={(e) => setForm({ ...form, location: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2"
+                    className="nexora-input w-full rounded-xl px-3 py-2"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-[#F5F7FF]/80 mb-1">
                     Stipend / Prize
                   </label>
                   <input
@@ -1092,11 +1092,11 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setForm({ ...form, stipend_or_prize: e.target.value })
                     }
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2"
+                    className="nexora-input w-full rounded-xl px-3 py-2"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-[#F5F7FF]/80 mb-1">
                     Start Date *
                   </label>
                   <input
@@ -1106,11 +1106,11 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setForm({ ...form, start_date: e.target.value })
                     }
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2"
+                    className="nexora-input w-full rounded-xl px-3 py-2"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-[#F5F7FF]/80 mb-1">
                     Deadline *
                   </label>
                   <input
@@ -1118,11 +1118,11 @@ export default function AdminPage() {
                     required
                     value={form.deadline}
                     onChange={(e) => setForm({ ...form, deadline: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2"
+                    className="nexora-input w-full rounded-xl px-3 py-2"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-[#F5F7FF]/80 mb-1">
                     Apply URL (must start with https://) *
                   </label>
                   <input
@@ -1132,11 +1132,11 @@ export default function AdminPage() {
                       setForm({ ...form, apply_url: e.target.value })
                     }
                     placeholder="https://..."
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2"
+                    className="nexora-input w-full rounded-xl px-3 py-2"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-[#F5F7FF]/80 mb-1">
                     Description *
                   </label>
                   <textarea
@@ -1146,11 +1146,11 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setForm({ ...form, description: e.target.value })
                     }
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2"
+                    className="nexora-input w-full rounded-xl px-3 py-2"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-[#F5F7FF]/80 mb-1">
                     Required Skills (| separated)
                   </label>
                   <input
@@ -1158,11 +1158,11 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setForm({ ...form, required_skills: e.target.value })
                     }
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2"
+                    className="nexora-input w-full rounded-xl px-3 py-2"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-[#F5F7FF]/80 mb-1">
                     Eligible Degrees (| separated)
                   </label>
                   <input
@@ -1170,11 +1170,11 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setForm({ ...form, eligible_degrees: e.target.value })
                     }
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2"
+                    className="nexora-input w-full rounded-xl px-3 py-2"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-[#F5F7FF]/80 mb-1">
                     Eligible Branches (| separated)
                   </label>
                   <input
@@ -1182,11 +1182,11 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setForm({ ...form, eligible_branches: e.target.value })
                     }
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2"
+                    className="nexora-input w-full rounded-xl px-3 py-2"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-[#F5F7FF]/80 mb-1">
                     Eligible Years (| separated)
                   </label>
                   <input
@@ -1194,20 +1194,20 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setForm({ ...form, eligible_years: e.target.value })
                     }
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2"
+                    className="nexora-input w-full rounded-xl px-3 py-2"
                   />
                 </div>
               </div>
 
               <div className="flex items-center justify-between pt-2">
-                <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-700">
+                <label className="inline-flex items-center gap-2 text-xs font-medium text-[#F5F7FF]/80">
                   <input
                     type="checkbox"
                     checked={form.beginner_friendly}
                     onChange={(e) =>
                       setForm({ ...form, beginner_friendly: e.target.checked })
                     }
-                    className="rounded border-slate-300"
+                    className="rounded border-white/20"
                   />
                   Beginner friendly
                 </label>
@@ -1216,14 +1216,14 @@ export default function AdminPage() {
                   <button
                     type="button"
                     onClick={() => setModalOpen(false)}
-                    className="rounded-xl border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700"
+                    className="btn-glass px-4 py-2 text-xs font-semibold"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={savingModal}
-                    className="rounded-xl bg-indigo-600 px-5 py-2 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+                    className="btn-gradient px-5 py-2 text-xs font-semibold disabled:opacity-60"
                   >
                     {savingModal ? 'Saving...' : 'Save'}
                   </button>

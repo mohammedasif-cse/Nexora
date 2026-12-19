@@ -21,51 +21,76 @@ export function ProfileCompletenessBar({
   }
 
   const targetHref = profile?.onboarding_completed ? '/profile' : '/onboarding'
+  const radius = 26
+  const circumference = 2 * Math.PI * radius
+  const strokeDashoffset = circumference - (percentage / 100) * circumference
 
   return (
-    <div className="rounded-2xl border border-indigo-100 bg-gradient-to-r from-indigo-50/90 via-violet-50/70 to-white p-4 sm:p-5 shadow-sm">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            {percentage === 100 ? (
-              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-            ) : (
-              <Sparkles className="h-4 w-4 text-indigo-600" />
-            )}
-            <span className="text-sm font-semibold text-slate-900">
-              Profile Completeness: {percentage}%
+    <div className="glass-card rounded-2xl p-4 sm:p-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
+          {/* Cyber Cyan Circular Progress Ring */}
+          <div className="relative flex h-16 w-16 shrink-0 items-center justify-center">
+            <svg className="h-16 w-16 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
+              <circle
+                cx="32"
+                cy="32"
+                r={radius}
+                fill="none"
+                stroke="rgba(245, 247, 255, 0.12)"
+                strokeWidth="5"
+              />
+              <circle
+                cx="32"
+                cy="32"
+                r={radius}
+                fill="none"
+                stroke="#18D5E8"
+                strokeWidth="5"
+                strokeLinecap="round"
+                strokeDasharray={circumference}
+                strokeDashoffset={strokeDashoffset}
+                style={{
+                  filter: 'drop-shadow(0 0 8px rgba(24, 213, 232, 0.65))',
+                  transition: 'stroke-dashoffset 600ms cubic-bezier(0.22, 1, 0.36, 1)',
+                }}
+              />
+            </svg>
+            <span className="absolute text-xs font-bold text-[#18D5E8]">
+              {percentage}%
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-slate-600">
-            {percentage === 100
-              ? 'Your profile is complete! You are getting the sharpest eligibility & skill recommendations.'
-              : `Finish your profile for better recommendations. Missing: ${missingFields
-                  .slice(0, 3)
-                  .join(', ')}${missingFields.length > 3 ? ` +${missingFields.length - 3} more` : ''}.`}
-          </p>
+
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              {percentage === 100 ? (
+                <CheckCircle2 className="h-4 w-4 text-[#18D5E8]" />
+              ) : (
+                <Sparkles className="h-4 w-4 text-[#18D5E8]" />
+              )}
+              <span className="text-sm font-semibold text-[#F5F7FF]">
+                Profile Completeness: {percentage}%
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm text-[#F5F7FF]/70">
+              {percentage === 100
+                ? 'Your profile is complete! You are getting the sharpest eligibility & skill recommendations.'
+                : `Finish your profile for better recommendations. Missing: ${missingFields
+                    .slice(0, 3)
+                    .join(', ')}${missingFields.length > 3 ? ` +${missingFields.length - 3} more` : ''}.`}
+            </p>
+          </div>
         </div>
 
         {percentage < 100 && (
           <Link
             href={targetHref}
-            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 transition-colors"
+            className="btn-gradient inline-flex shrink-0 items-center justify-center gap-1.5 px-5 py-2.5 text-xs sm:text-sm font-semibold"
           >
             Complete Profile
             <ArrowRight className="h-4 w-4" />
           </Link>
         )}
-      </div>
-
-      {/* Progress bar */}
-      <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-indigo-100">
-        <div
-          className={`h-full rounded-full transition-all duration-500 ${
-            percentage === 100
-              ? 'bg-emerald-500'
-              : 'bg-gradient-to-r from-indigo-600 to-violet-600'
-          }`}
-          style={{ width: `${percentage}%` }}
-        />
       </div>
     </div>
   )

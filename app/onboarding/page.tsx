@@ -40,28 +40,28 @@ function OnboardingContent() {
   if (isLoading || !user || profile) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-12">
-        <div className="h-96 rounded-2xl border border-slate-200 bg-white animate-pulse" />
+        <div className="glass-card h-96 rounded-2xl animate-pulse" />
       </div>
     )
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <div className="animate-page-enter mx-auto max-w-3xl px-4 py-10 sm:px-6">
       <div className="mb-8 space-y-2">
-        <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-[#18D5E8]/40 bg-[#18D5E8]/10 px-3.5 py-1 text-xs font-semibold text-[#18D5E8]">
           <Sparkles className="h-3.5 w-3.5" />
           Step 1 of 1 — Student Onboarding
         </div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
-          Tell us about your academic profile
+        <h1 className="font-display text-3xl sm:text-4xl text-[#F5F7FF]">
+          Tell us about your <span className="italic text-[#18D5E8]">academic</span> profile
         </h1>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-[#F5F7FF]/65">
           Nexora uses your degree, branch, skills, and preferences to filter out
           ineligible listings and rank the best opportunities for you.
         </p>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+      <div className="stagger-1 glass-card rounded-2xl p-6 sm:p-8">
         <StudentProfileForm
           initialProfile={null}
           submitLabel="Save & Continue"
@@ -75,7 +75,7 @@ function OnboardingContent() {
 
 export default function OnboardingPage() {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-3xl px-4 py-12"><div className="h-96 rounded-2xl border border-slate-200 bg-white animate-pulse" /></div>}>
+    <Suspense fallback={<div className="mx-auto max-w-3xl px-4 py-12"><div className="glass-card h-96 rounded-2xl animate-pulse" /></div>}>
       <OnboardingContent />
     </Suspense>
   )

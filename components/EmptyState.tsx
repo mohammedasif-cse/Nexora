@@ -19,16 +19,16 @@ export function EmptyState({
   onAction,
 }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
-      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+    <div className="glass-card flex flex-col items-center justify-center rounded-2xl border-dashed border-white/20 px-6 py-12 text-center">
+      <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#18D5E8]/30 bg-[#18D5E8]/10 text-[#18D5E8]">
         <Icon className="h-6 w-6" />
       </div>
-      <h3 className="mt-4 text-base font-semibold text-slate-900">{title}</h3>
-      <p className="mt-1.5 max-w-md text-sm text-slate-500">{description}</p>
+      <h3 className="mt-4 text-base font-semibold text-[#F5F7FF]">{title}</h3>
+      <p className="mt-1.5 max-w-md text-sm text-[#F5F7FF]/65">{description}</p>
       {actionLabel && actionHref && (
         <Link
           href={actionHref}
-          className="mt-5 inline-flex items-center rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 transition-colors"
+          className="btn-gradient mt-5 inline-flex items-center px-5 py-2.5 text-sm font-semibold"
         >
           {actionLabel}
         </Link>
@@ -37,7 +37,7 @@ export function EmptyState({
         <button
           type="button"
           onClick={onAction}
-          className="mt-5 inline-flex items-center rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 transition-colors"
+          className="btn-gradient mt-5 inline-flex items-center px-5 py-2.5 text-sm font-semibold"
         >
           {actionLabel}
         </button>

@@ -22,9 +22,9 @@ interface OpportunityCardProps {
 }
 
 const TYPE_STYLES: Record<Opportunity['type'], string> = {
-  Hackathon: 'bg-violet-50 text-violet-700 border-violet-200',
-  Internship: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-  Competition: 'bg-amber-50 text-amber-700 border-amber-200',
+  Hackathon: 'bg-[#7022FC]/20 text-[#d4b8ff] border-[#7022FC]/45',
+  Internship: 'bg-[#2196FF]/20 text-[#9ad0ff] border-[#2196FF]/45',
+  Competition: 'bg-[#18D5E8]/15 text-[#8ff3fc] border-[#18D5E8]/40',
 }
 
 const MODE_LABELS: Record<string, string> = {
@@ -56,24 +56,24 @@ export function OpportunityCard({
 
   const cardInner = (
     <div
-      className={`group relative flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
+      className={`glass-card glass-card-hover group relative flex h-full flex-col justify-between rounded-2xl p-5 ${
         deadline.isUrgent && !deadline.isExpired
-          ? 'border-rose-200 ring-1 ring-rose-100'
-          : 'border-slate-200 hover:border-indigo-200'
+          ? 'border-rose-400/40 ring-1 ring-rose-500/20'
+          : ''
       }`}
     >
       <div>
         {/* Top row: Org logo + Bookmark */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-sm font-bold text-white shadow-sm">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#7022FC] to-[#2196FF] text-sm font-bold text-[#F5F7FF] shadow-[0_0_18px_rgba(112,34,252,0.4)]">
               {opportunity.logo || opportunity.organization.slice(0, 2).toUpperCase()}
             </div>
             <div className="min-w-0">
-              <p className="truncate text-xs font-medium text-slate-500">
+              <p className="truncate text-xs font-medium text-[#F5F7FF]/60">
                 {opportunity.organization}
               </p>
-              <h3 className="line-clamp-1 text-base font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors">
+              <h3 className="line-clamp-1 text-base font-semibold text-[#F5F7FF] group-hover:text-[#18D5E8] transition-colors">
                 {opportunity.title}
               </h3>
             </div>
@@ -84,10 +84,10 @@ export function OpportunityCard({
             onClick={handleBookmarkClick}
             aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark opportunity'}
             title={isBookmarked ? 'Saved' : 'Save opportunity'}
-            className={`shrink-0 rounded-xl p-2 transition-colors ${
+            className={`shrink-0 rounded-full p-2 transition-colors ${
               isBookmarked
-                ? 'bg-indigo-50 text-indigo-600'
-                : 'text-slate-400 hover:bg-slate-100 hover:text-slate-700'
+                ? 'bg-[#18D5E8]/20 text-[#18D5E8] border border-[#18D5E8]/40'
+                : 'text-[#F5F7FF]/50 hover:bg-white/10 hover:text-[#F5F7FF]'
             }`}
           >
             <Bookmark
@@ -105,7 +105,7 @@ export function OpportunityCard({
             {opportunity.type}
           </span>
           {opportunity.mode && (
-            <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-600">
+            <span className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-0.5 text-xs font-medium text-[#F5F7FF]/75">
               {MODE_LABELS[opportunity.mode] ?? opportunity.mode}
             </span>
           )}
@@ -114,10 +114,10 @@ export function OpportunityCard({
           <span
             className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
               deadline.isExpired
-                ? 'border-slate-200 bg-slate-100 text-slate-500'
+                ? 'border-white/10 bg-white/5 text-[#F5F7FF]/45'
                 : deadline.isUrgent
-                ? 'border-rose-200 bg-rose-50 text-rose-700'
-                : 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                ? 'border-rose-400/40 bg-rose-500/15 text-rose-200'
+                : 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200'
             }`}
           >
             {deadline.isUrgent && !deadline.isExpired ? (
@@ -130,7 +130,7 @@ export function OpportunityCard({
         </div>
 
         {/* Description */}
-        <p className="mt-3 line-clamp-2 text-sm text-slate-600 leading-relaxed">
+        <p className="mt-3 line-clamp-2 text-sm text-[#F5F7FF]/70 leading-relaxed">
           {opportunity.description}
         </p>
 
@@ -140,13 +140,13 @@ export function OpportunityCard({
             {opportunity.required_skills.slice(0, 3).map((skill) => (
               <span
                 key={skill}
-                className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                className="rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-0.5 text-xs font-medium text-[#F5F7FF]/80"
               >
                 {skill}
               </span>
             ))}
             {opportunity.required_skills.length > 3 && (
-              <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs text-slate-500">
+              <span className="rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-0.5 text-xs text-[#F5F7FF]/55">
                 +{opportunity.required_skills.length - 3}
               </span>
             )}
@@ -155,16 +155,16 @@ export function OpportunityCard({
       </div>
 
       {/* Bottom meta row */}
-      <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
-        <div className="flex items-center gap-3 min-w-0 text-slate-600">
+      <div className="mt-4 pt-3.5 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
+        <div className="flex items-center gap-3 min-w-0 text-[#F5F7FF]/70">
           {opportunity.stipend_or_prize && (
-            <span className="inline-flex items-center gap-1 font-semibold text-slate-800 truncate">
-              <Trophy className="h-3.5 w-3.5 text-amber-500 shrink-0" />
+            <span className="inline-flex items-center gap-1 font-semibold text-[#F5F7FF] truncate">
+              <Trophy className="h-3.5 w-3.5 text-[#18D5E8] shrink-0" />
               {opportunity.stipend_or_prize}
             </span>
           )}
           {opportunity.location && (
-            <span className="hidden sm:inline-flex items-center gap-1 truncate text-slate-500">
+            <span className="hidden sm:inline-flex items-center gap-1 truncate text-[#F5F7FF]/55">
               <MapPin className="h-3.5 w-3.5 shrink-0" />
               {opportunity.location}
             </span>
@@ -173,7 +173,7 @@ export function OpportunityCard({
 
         <div className="flex items-center gap-1.5 shrink-0">
           {application ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-0.5 font-semibold text-indigo-700">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#2196FF]/45 bg-[#2196FF]/20 px-2.5 py-0.5 font-semibold text-[#9ad0ff]">
               <CheckCircle2 className="h-3 w-3" />
               {application.status}
             </span>
@@ -181,10 +181,12 @@ export function OpportunityCard({
             showMatchBadge &&
             profile?.onboarding_completed && (
               <span
-                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-semibold ${
+                className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-semibold ${
                   match.eligible
-                    ? 'bg-violet-50 text-violet-700'
-                    : 'bg-slate-100 text-slate-500'
+                    ? match.score >= 80
+                      ? 'border-[#18D5E8]/50 bg-[#18D5E8]/15 text-[#18D5E8]'
+                      : 'border-[#7022FC]/50 bg-[#7022FC]/20 text-[#d4b8ff]'
+                    : 'border-white/15 bg-white/[0.06] text-[#F5F7FF]/60'
                 }`}
               >
                 <Sparkles className="h-3 w-3" />

@@ -2,10 +2,267 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-space: #010712;
+  --accent-lavender: #7022fc;
+  --accent-blue: #2196ff;
+  --accent-cyan: #18d5e8;
+  --text-soft: #f5f7ff;
+  --glass-bg: rgba(11, 18, 36, 0.58);
+  --glass-border: rgba(245, 247, 255, 0.11);
+  --glass-border-hover: rgba(24, 213, 232, 0.4);
+}
+
 @layer base {
-  body {
-    @apply bg-slate-50 text-slate-900 antialiased;
+  html {
+    color-scheme: dark;
   }
+
+  body {
+    background-color: var(--bg-space);
+    color: var(--text-soft);
+    @apply antialiased selection:bg-[#7022FC]/40 selection:text-[#F5F7FF];
+  }
+
+  select option {
+    background-color: #091124;
+    color: #f5f7ff;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-instrument-serif), Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 12px 36px -14px rgba(0, 0, 0, 0.75);
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 260ms ease,
+      box-shadow 260ms ease,
+      background-color 260ms ease;
+  }
+
+  .glass-card-hover:hover {
+    transform: translateY(-4px);
+    border-color: var(--glass-border-hover);
+    box-shadow: 0 20px 44px -16px rgba(33, 150, 255, 0.25),
+      0 0 28px -8px rgba(112, 34, 252, 0.35);
+  }
+
+  .btn-gradient {
+    background: linear-gradient(135deg, var(--accent-lavender), var(--accent-blue));
+    color: var(--text-soft);
+    border-radius: 9999px;
+    box-shadow: 0 8px 24px -6px rgba(112, 34, 252, 0.55);
+    transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+  }
+
+  .btn-gradient:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+    box-shadow: 0 12px 30px -6px rgba(33, 150, 255, 0.65);
+  }
+
+  .btn-glass {
+    background: rgba(245, 247, 255, 0.06);
+    border: 1px solid rgba(245, 247, 255, 0.14);
+    color: var(--text-soft);
+    border-radius: 9999px;
+    backdrop-filter: blur(12px);
+    transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+  }
+
+  .btn-glass:hover:not(:disabled) {
+    background: rgba(245, 247, 255, 0.12);
+    border-color: rgba(24, 213, 232, 0.45);
+  }
+
+  .nexora-input {
+    background: rgba(7, 13, 28, 0.78);
+    border: 1px solid rgba(245, 247, 255, 0.14);
+    color: var(--text-soft);
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+  }
+
+  .nexora-input::placeholder {
+    color: rgba(245, 247, 255, 0.45);
+  }
+
+  .nexora-input:focus {
+    outline: none;
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 3px rgba(24, 213, 232, 0.18);
+  }
+}
+
+/* Animated Background: 3 drifting blobs + faint moving grid */
+@keyframes blobDriftOne {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6vw, 4vh, 0) scale(1.1);
+  }
+}
+
+@keyframes blobDriftTwo {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-6vw, -5vh, 0) scale(1.08);
+  }
+}
+
+@keyframes blobDriftThree {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4vw, -6vh, 0) scale(1.12);
+  }
+}
+
+@keyframes gridScroll {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 48px 48px;
+  }
+}
+
+.bg-grid-animated {
+  background-image: linear-gradient(
+      to right,
+      rgba(245, 247, 255, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(245, 247, 255, 0.045) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+  animation: gridScroll 18s linear infinite;
+}
+
+.blob-one {
+  animation: blobDriftOne 22s ease-in-out infinite;
+}
+
+.blob-two {
+  animation: blobDriftTwo 26s ease-in-out infinite;
+}
+
+.blob-three {
+  animation: blobDriftThree 30s ease-in-out infinite;
+}
+
+/* Hero Orbit SVG animations */
+@keyframes orbitSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes dotTwinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes tryNowPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(24, 213, 232, 0.55),
+      0 0 35px rgba(112, 34, 252, 0.65);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(24, 213, 232, 0),
+      0 0 50px rgba(33, 150, 255, 0.85);
+  }
+}
+
+.orbit-spin {
+  transform-origin: center;
+  animation: orbitSpinSlow 32s linear infinite;
+}
+
+.orbit-spin-reverse {
+  transform-origin: center;
+  animation: orbitSpinReverse 24s linear infinite;
+}
+
+.dot-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dotTwinkle 3.2s ease-in-out infinite;
+}
+
+.try-now-pulse {
+  animation: tryNowPulse 2.6s ease-in-out infinite;
+}
+
+/* Page & staggered section transitions */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger-1 {
+  animation: pageEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+.stagger-2 {
+  animation: pageEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.stagger-3 {
+  animation: pageEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+.stagger-4 {
+  animation: pageEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
 }
 
 /* Custom subtle scrollbars for Kanban columns */
@@ -17,5 +274,34 @@
   background: transparent;
 }
 .scrollbar-thin::-webkit-scrollbar-thumb {
-  @apply rounded-full bg-slate-300;
+  background: rgba(245, 247, 255, 0.2);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-grid-animated,
+  .blob-one,
+  .blob-two,
+  .blob-three,
+  .orbit-spin,
+  .orbit-spin-reverse,
+  .dot-twinkle,
+  .try-now-pulse,
+  .animate-page-enter,
+  .stagger-1,
+  .stagger-2,
+  .stagger-3,
+  .stagger-4 {
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .glass-card,
+  .btn-gradient,
+  .btn-glass {
+    transition: none !important;
+  }
 }

@@ -134,33 +134,37 @@ function LoginContent() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-10rem)] max-w-md items-center px-4 py-12">
-      <div className="w-full rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-bold">
+    <div className="animate-page-enter mx-auto flex min-h-[calc(100vh-10rem)] max-w-md items-center px-4 py-12">
+      <div className="glass-card w-full rounded-2xl p-6 sm:p-8">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#7022FC] to-[#2196FF] text-[#F5F7FF] font-bold shadow-[0_0_18px_rgba(112,34,252,0.45)]">
             N
           </div>
           <div>
-            <h1 className="text-xl font-bold text-slate-900">
-              {mode === 'login' ? 'Welcome back to Nexora' : 'Create your student account'}
+            <h1 className="font-display text-2xl text-[#F5F7FF]">
+              {mode === 'login' ? (
+                <>Welcome back to <span className="italic text-[#18D5E8]">Nexora</span></>
+              ) : (
+                <>Create your <span className="italic text-[#18D5E8]">student</span> account</>
+              )}
             </h1>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#F5F7FF]/60">
               Eligibility-first hackathons, internships & competitions
             </p>
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 rounded-xl bg-slate-100 p-1 text-sm font-medium">
+        <div className="mt-6 grid grid-cols-2 rounded-full border border-white/10 bg-white/[0.04] p-1 text-sm font-medium">
           <button
             type="button"
             onClick={() => {
               setMode('login')
               setAuthError(null)
             }}
-            className={`rounded-lg py-2 transition-colors ${
+            className={`rounded-full py-2 transition-all ${
               mode === 'login'
-                ? 'bg-white text-indigo-700 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-gradient-to-r from-[#7022FC] to-[#2196FF] text-[#F5F7FF] shadow-sm'
+                : 'text-[#F5F7FF]/65 hover:text-[#F5F7FF]'
             }`}
           >
             Log in
@@ -171,10 +175,10 @@ function LoginContent() {
               setMode('signup')
               setAuthError(null)
             }}
-            className={`rounded-lg py-2 transition-colors ${
+            className={`rounded-full py-2 transition-all ${
               mode === 'signup'
-                ? 'bg-white text-indigo-700 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-gradient-to-r from-[#7022FC] to-[#2196FF] text-[#F5F7FF] shadow-sm'
+                : 'text-[#F5F7FF]/65 hover:text-[#F5F7FF]'
             }`}
           >
             Sign up
@@ -182,43 +186,43 @@ function LoginContent() {
         </div>
 
         {authError && (
-          <div className="mt-4 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
+          <div className="mt-4 flex items-start gap-2 rounded-xl border border-rose-400/40 bg-rose-500/15 px-3.5 py-2.5 text-xs text-rose-200">
             <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
             <span>{authError}</span>
           </div>
         )}
 
         {signupNotice && (
-          <div className="mt-4 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2.5 text-xs text-indigo-800">
+          <div className="mt-4 rounded-xl border border-[#18D5E8]/40 bg-[#18D5E8]/15 px-3.5 py-2.5 text-xs text-[#18D5E8]">
             {signupNotice}
           </div>
         )}
 
         <form onSubmit={handleEmailAuth} className="mt-5 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1.5">
+            <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
               Student Email
             </label>
             <div className="relative">
-              <Mail className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+              <Mail className="absolute left-3.5 top-3 h-4 w-4 text-[#F5F7FF]/45" />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@college.edu"
-                className="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                className="nexora-input w-full rounded-xl pl-10 pr-3.5 py-2.5 text-sm"
               />
             </div>
           </div>
 
           {!isDemoMode && (
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1.5">
+              <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
                 Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+                <Lock className="absolute left-3.5 top-3 h-4 w-4 text-[#F5F7FF]/45" />
                 <input
                   type="password"
                   required
@@ -226,7 +230,7 @@ function LoginContent() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Minimum 6 characters"
-                  className="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                  className="nexora-input w-full rounded-xl pl-10 pr-3.5 py-2.5 text-sm"
                 />
               </div>
             </div>
@@ -235,7 +239,7 @@ function LoginContent() {
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 py-2.5 text-sm font-semibold text-white shadow-sm hover:from-indigo-700 hover:to-violet-700 disabled:opacity-60 transition-all"
+            className="btn-gradient flex w-full items-center justify-center gap-2 py-2.5 text-sm font-semibold disabled:opacity-60"
           >
             {loading
               ? 'Please wait...'
@@ -246,23 +250,23 @@ function LoginContent() {
           </button>
         </form>
 
-        <div className="my-5 flex items-center gap-3 text-xs text-slate-400">
-          <div className="h-px flex-1 bg-slate-200" />
+        <div className="my-5 flex items-center gap-3 text-xs text-[#F5F7FF]/45">
+          <div className="h-px flex-1 bg-white/10" />
           OR
-          <div className="h-px flex-1 bg-slate-200" />
+          <div className="h-px flex-1 bg-white/10" />
         </div>
 
         <button
           type="button"
           onClick={handleGoogleAuth}
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+          className="btn-glass flex w-full items-center justify-center gap-2 py-2.5 text-sm font-medium"
         >
-          <Sparkles className="h-4 w-4 text-indigo-600" />
+          <Sparkles className="h-4 w-4 text-[#18D5E8]" />
           Continue with Google
         </button>
 
         {isDemoMode && (
-          <p className="mt-4 text-center text-xs text-slate-400">
+          <p className="mt-4 text-center text-xs text-[#F5F7FF]/50">
             Running in local demo fallback (Supabase keys not set).
           </p>
         )}
@@ -273,7 +277,7 @@ function LoginContent() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-md px-4 py-12"><div className="h-96 rounded-2xl bg-white border border-slate-200 animate-pulse" /></div>}>
+    <Suspense fallback={<div className="mx-auto max-w-md px-4 py-12"><div className="glass-card h-96 rounded-2xl animate-pulse" /></div>}>
       <LoginContent />
     </Suspense>
   )

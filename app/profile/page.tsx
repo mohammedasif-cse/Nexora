@@ -36,8 +36,8 @@ export default function ProfilePage() {
   if (isLoading) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-10 space-y-6">
-        <div className="h-24 rounded-2xl bg-slate-200 animate-pulse" />
-        <div className="h-96 rounded-2xl bg-slate-200 animate-pulse" />
+        <div className="glass-card h-24 rounded-2xl animate-pulse" />
+        <div className="glass-card h-96 rounded-2xl animate-pulse" />
       </div>
     )
   }
@@ -57,19 +57,21 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 space-y-6">
+    <div className="animate-page-enter mx-auto max-w-3xl px-4 py-8 sm:px-6 space-y-6">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
-          Student Profile
+        <h1 className="font-display text-3xl sm:text-4xl text-[#F5F7FF]">
+          Student <span className="italic text-[#18D5E8]">Profile</span>
         </h1>
-        <p className="text-sm text-slate-600 mt-1">
+        <p className="text-sm text-[#F5F7FF]/65 mt-1">
           Keep your degree, CGPA, skills, and preferences up to date.
         </p>
       </div>
 
-      <ProfileCompletenessBar profile={profile} />
+      <div className="stagger-1">
+        <ProfileCompletenessBar profile={profile} />
+      </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+      <div className="stagger-2 glass-card rounded-2xl p-6 sm:p-8">
         <StudentProfileForm
           initialProfile={profile}
           submitLabel="Save Changes"

@@ -195,17 +195,17 @@ export default function PostOpportunityPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
+    <div className="animate-page-enter mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 mb-2">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#18D5E8]/40 bg-[#18D5E8]/10 px-3.5 py-1 text-xs font-semibold text-[#18D5E8] mb-2">
             <Sparkles className="h-3.5 w-3.5" />
             Organizer Portal
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
-            Post an Opportunity
+          <h1 className="font-display text-3xl sm:text-4xl text-[#F5F7FF]">
+            Post an <span className="italic text-[#18D5E8]">Opportunity</span>
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-[#F5F7FF]/65 mt-1">
             Publish hackathons, internships, or competitions with clear
             eligibility criteria.
           </p>
@@ -214,7 +214,7 @@ export default function PostOpportunityPage() {
         <button
           type="button"
           onClick={() => setShowPreview((v) => !v)}
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50"
+          className="btn-glass inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold"
         >
           {showPreview ? (
             <>
@@ -233,31 +233,31 @@ export default function PostOpportunityPage() {
           onSubmit={handleSubmit(onSubmit)}
           className={`${
             showPreview ? 'lg:col-span-7' : ''
-          } rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-6`}
+          } glass-card rounded-2xl p-6 sm:p-8 space-y-6`}
         >
           {/* Basic details */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
                 Title *
               </label>
               <input
                 {...register('title')}
                 placeholder="e.g. Summer Product Engineering Intern"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm"
               />
               {errors.title && (
-                <p className="mt-1 text-xs text-rose-600">{errors.title.message}</p>
+                <p className="mt-1 text-xs text-rose-300">{errors.title.message}</p>
               )}
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
                 Type *
               </label>
               <select
                 {...register('type')}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+                className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm"
               >
                 {OPPORTUNITY_TYPES.map((t) => (
                   <option key={t} value={t}>
@@ -268,12 +268,12 @@ export default function PostOpportunityPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
                 Status *
               </label>
               <select
                 {...register('status')}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+                className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm"
               >
                 <option value="active">Active</option>
                 <option value="closed">Closed</option>
@@ -281,60 +281,60 @@ export default function PostOpportunityPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
                 Organization *
               </label>
               <input
                 {...register('organization')}
                 placeholder="e.g. Razorpay"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+                className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm"
               />
               {errors.organization && (
-                <p className="mt-1 text-xs text-rose-600">
+                <p className="mt-1 text-xs text-rose-300">
                   {errors.organization.message}
                 </p>
               )}
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
                 Logo Monogram (2–4 chars)
               </label>
               <input
                 {...register('logo')}
                 maxLength={4}
                 placeholder="e.g. RZ"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm uppercase focus:border-indigo-500 focus:outline-none"
+                className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm uppercase"
               />
               {errors.logo && (
-                <p className="mt-1 text-xs text-rose-600">{errors.logo.message}</p>
+                <p className="mt-1 text-xs text-rose-300">{errors.logo.message}</p>
               )}
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
                 Description *
               </label>
               <textarea
                 {...register('description')}
                 rows={4}
                 placeholder="Describe the role, problem statement, perks, and selection process..."
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm"
               />
               {errors.description && (
-                <p className="mt-1 text-xs text-rose-600">
+                <p className="mt-1 text-xs text-rose-300">
                   {errors.description.message}
                 </p>
               )}
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
                 Mode *
               </label>
               <select
                 {...register('mode')}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+                className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm"
               >
                 {OPPORTUNITY_MODES.map((m) => (
                   <option key={m.value} value={m.value}>
@@ -345,80 +345,80 @@ export default function PostOpportunityPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
                 Location *
               </label>
               <input
                 {...register('location')}
                 placeholder="e.g. Bengaluru or Remote"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+                className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm"
               />
               {errors.location && (
-                <p className="mt-1 text-xs text-rose-600">
+                <p className="mt-1 text-xs text-rose-300">
                   {errors.location.message}
                 </p>
               )}
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
                 Stipend / Prize *
               </label>
               <input
                 {...register('stipend_or_prize')}
                 placeholder="e.g. ₹45,000 / month or ₹3,00,000 Pool"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+                className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm"
               />
               {errors.stipend_or_prize && (
-                <p className="mt-1 text-xs text-rose-600">
+                <p className="mt-1 text-xs text-rose-300">
                   {errors.stipend_or_prize.message}
                 </p>
               )}
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
                 External Apply URL *
               </label>
               <input
                 {...register('apply_url')}
                 placeholder="https://..."
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+                className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm"
               />
               {errors.apply_url && (
-                <p className="mt-1 text-xs text-rose-600">
+                <p className="mt-1 text-xs text-rose-300">
                   {errors.apply_url.message}
                 </p>
               )}
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
                 Start Date *
               </label>
               <input
                 type="date"
                 {...register('start_date')}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+                className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm"
               />
               {errors.start_date && (
-                <p className="mt-1 text-xs text-rose-600">
+                <p className="mt-1 text-xs text-rose-300">
                   {errors.start_date.message}
                 </p>
               )}
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
                 Application Deadline *
               </label>
               <input
                 type="date"
                 {...register('deadline')}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+                className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm"
               />
               {errors.deadline && (
-                <p className="mt-1 text-xs text-rose-600">
+                <p className="mt-1 text-xs text-rose-300">
                   {errors.deadline.message}
                 </p>
               )}
@@ -426,28 +426,28 @@ export default function PostOpportunityPage() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
                   Team Min
                 </label>
                 <input
                   type="number"
                   min={1}
                   {...register('team_size_min')}
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                  className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
                   Team Max
                 </label>
                 <input
                   type="number"
                   min={1}
                   {...register('team_size_max')}
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                  className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm"
                 />
                 {errors.team_size_max && (
-                  <p className="mt-1 text-xs text-rose-600">
+                  <p className="mt-1 text-xs text-rose-300">
                     {errors.team_size_max.message}
                   </p>
                 )}
@@ -455,7 +455,7 @@ export default function PostOpportunityPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
                 Minimum CGPA (0 for none)
               </label>
               <input
@@ -464,21 +464,21 @@ export default function PostOpportunityPage() {
                 min={0}
                 max={10}
                 {...register('min_cgpa')}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-1.5">
                 Required Skills (comma-separated) *
               </label>
               <input
                 {...register('required_skills_text')}
                 placeholder="React, TypeScript, Python"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                className="nexora-input w-full rounded-xl px-3.5 py-2.5 text-sm"
               />
               {errors.required_skills_text && (
-                <p className="mt-1 text-xs text-rose-600">
+                <p className="mt-1 text-xs text-rose-300">
                   {errors.required_skills_text.message}
                 </p>
               )}
@@ -486,9 +486,9 @@ export default function PostOpportunityPage() {
           </div>
 
           {/* Eligibility Checklists */}
-          <div className="space-y-4 pt-2 border-t border-slate-100">
+          <div className="space-y-4 pt-4 border-t border-white/10">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">
+              <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-2">
                 Eligible Degrees *
               </label>
               <div className="flex flex-wrap gap-2">
@@ -499,10 +499,10 @@ export default function PostOpportunityPage() {
                       key={deg}
                       type="button"
                       onClick={() => toggleArrayField('eligible_degrees', deg)}
-                      className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                      className={`rounded-full border px-3.5 py-1 text-xs font-medium transition-all ${
                         active
-                          ? 'border-indigo-600 bg-indigo-600 text-white'
-                          : 'border-slate-200 bg-white text-slate-700'
+                          ? 'border-[#2196FF]/60 bg-gradient-to-r from-[#7022FC] to-[#2196FF] text-[#F5F7FF]'
+                          : 'border-white/15 bg-white/[0.04] text-[#F5F7FF]/75 hover:border-[#18D5E8]/45'
                       }`}
                     >
                       {deg}
@@ -511,14 +511,14 @@ export default function PostOpportunityPage() {
                 })}
               </div>
               {errors.eligible_degrees && (
-                <p className="mt-1 text-xs text-rose-600">
+                <p className="mt-1 text-xs text-rose-300">
                   {errors.eligible_degrees.message}
                 </p>
               )}
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">
+              <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-2">
                 Eligible Branches *
               </label>
               <div className="flex flex-wrap gap-2">
@@ -529,10 +529,10 @@ export default function PostOpportunityPage() {
                       key={branch}
                       type="button"
                       onClick={() => toggleArrayField('eligible_branches', branch)}
-                      className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                      className={`rounded-full border px-3.5 py-1 text-xs font-medium transition-all ${
                         active
-                          ? 'border-violet-600 bg-violet-600 text-white'
-                          : 'border-slate-200 bg-white text-slate-700'
+                          ? 'border-[#18D5E8]/60 bg-[#18D5E8]/20 text-[#18D5E8]'
+                          : 'border-white/15 bg-white/[0.04] text-[#F5F7FF]/75 hover:border-[#18D5E8]/45'
                       }`}
                     >
                       {branch}
@@ -541,14 +541,14 @@ export default function PostOpportunityPage() {
                 })}
               </div>
               {errors.eligible_branches && (
-                <p className="mt-1 text-xs text-rose-600">
+                <p className="mt-1 text-xs text-rose-300">
                   {errors.eligible_branches.message}
                 </p>
               )}
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">
+              <label className="block text-sm font-medium text-[#F5F7FF]/80 mb-2">
                 Eligible Years of Study *
               </label>
               <div className="flex flex-wrap gap-2">
@@ -559,10 +559,10 @@ export default function PostOpportunityPage() {
                       key={yr}
                       type="button"
                       onClick={() => toggleYearField(yr)}
-                      className={`rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                      className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all ${
                         active
-                          ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
-                          : 'border-slate-200 bg-white text-slate-600'
+                          ? 'border-[#2196FF]/60 bg-gradient-to-r from-[#7022FC] to-[#2196FF] text-[#F5F7FF]'
+                          : 'border-white/15 bg-white/[0.04] text-[#F5F7FF]/70'
                       }`}
                     >
                       Year {yr}
@@ -571,7 +571,7 @@ export default function PostOpportunityPage() {
                 })}
               </div>
               {errors.eligible_years && (
-                <p className="mt-1 text-xs text-rose-600">
+                <p className="mt-1 text-xs text-rose-300">
                   {errors.eligible_years.message}
                 </p>
               )}
@@ -582,7 +582,7 @@ export default function PostOpportunityPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:from-indigo-700 hover:to-violet-700 disabled:opacity-60"
+              className="btn-gradient inline-flex w-full sm:w-auto items-center justify-center gap-2 px-7 py-3 text-sm font-semibold disabled:opacity-60"
             >
               <PlusCircle className="h-4 w-4" />
               {submitting ? 'Publishing...' : 'Publish Opportunity'}
@@ -594,7 +594,7 @@ export default function PostOpportunityPage() {
         {showPreview && (
           <div className="lg:col-span-5 space-y-4">
             <div className="sticky top-24 space-y-4">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-[#18D5E8]">
                 Card Preview
               </h2>
               <OpportunityCard
@@ -603,25 +603,25 @@ export default function PostOpportunityPage() {
                 previewMode
               />
 
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-2 text-xs text-slate-600">
-                <p className="font-semibold text-slate-900 text-sm">
+              <div className="glass-card rounded-2xl p-5 space-y-2 text-xs text-[#F5F7FF]/70">
+                <p className="font-semibold text-[#F5F7FF] text-sm">
                   Eligibility Summary
                 </p>
                 <p>
-                  <strong>Degrees:</strong>{' '}
+                  <strong className="text-[#F5F7FF]">Degrees:</strong>{' '}
                   {previewOpportunity.eligible_degrees.join(', ') || 'None'}
                 </p>
                 <p>
-                  <strong>Branches:</strong>{' '}
+                  <strong className="text-[#F5F7FF]">Branches:</strong>{' '}
                   {previewOpportunity.eligible_branches.join(', ') || 'None'}
                 </p>
                 <p>
-                  <strong>Years:</strong>{' '}
+                  <strong className="text-[#F5F7FF]">Years:</strong>{' '}
                   {previewOpportunity.eligible_years.map((y) => `Y${y}`).join(', ') ||
                     'None'}
                 </p>
                 <p>
-                  <strong>Min CGPA:</strong>{' '}
+                  <strong className="text-[#F5F7FF]">Min CGPA:</strong>{' '}
                   {previewOpportunity.min_cgpa > 0
                     ? previewOpportunity.min_cgpa
                     : 'No minimum'}
